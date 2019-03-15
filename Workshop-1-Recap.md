@@ -23,3 +23,11 @@ When you `git fetch`, Git gathers any commits from the target branch that do not
 So, if you are trying to do a `rebase`, you want to `git checkout master`, `git fetch`, `git checkout BRANCHNAME`, `git rebase master` (make sure you are doing it from your branch), and finally do a `git push` from your branch and then open a pull request.
 
 If you accidentally started working in your master branch or introduced changes you didn't want to there you do a: `git fetch origin` and then `git reset --hard origin/master` (all from your master branch). This will reset everything to how it is on the github master branch.
+
+**HOT TIP**
+
+A common mistake is to start creating code on your local master and realize later you are not in a branch.
+
+**If you have not committed:** `git branch BRANCHNAME` and `git checkout BRANCHNAME` will let you continue working on the changed code and it will be as if it was in that branch from the start when you first commit.
+
+**If you have already committed:** This is just as easy to fix without reseting the master branch. `git branch BRANCHNAME <sha1-of-commit>` and then `git checkout BRANCHNAME` **OR** `git branch BRANCHNAME HEAD~X` where X is the number of commits you want to go back (HEAD does not need to be replaced, it is literal) and then `git checkout BRANCHNAME`
